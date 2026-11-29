@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
         $this->firstOrCreateProduct('Air Galon Baru', 'pcs', 25000, 15, 5, true);
         $this->firstOrCreateProduct('Air Galon Isi Ulang Besar', 'galon', 7000, 25, 5, true);
         $this->firstOrCreateProduct('Air Galon Isi Ulang Kecil', 'galon', 5000, 25, 5, true);
+        $this->call(HistoricalTransactionsSeeder::class);
     }
 
     private function firstOrCreateProduct(
