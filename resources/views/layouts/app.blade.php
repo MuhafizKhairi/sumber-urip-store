@@ -51,6 +51,11 @@
                     'route' => 'stok.index',
                     'icon' => '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>'
                 ],
+                [
+                    'name' => 'Pengeluaran',
+                    'route' => 'pengeluaran.index',
+                    'icon' => '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4z"></path>'
+                ],
             ];
         @endphp
 
@@ -103,9 +108,9 @@
             <!-- Desktop sidebar -->
             <aside class="hidden md:flex w-64 bg-surface-1 border-r border-hairline flex-col shrink-0">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 p-5 border-b border-hairline">
-                    <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold text-sm shadow-xs">
-                        SU
-                    </div>
+                    <img src="{{ asset('storage/logo.png') }}" class="w-9 h-9 rounded-xl flex items-center justify-center text-on-primary font-bold text-sm shadow-xs">
+                        
+                    
                     <div>
                         <span class="text-base font-bold text-ink tracking-tight block">Sumber Urip</span>
                         <span class="text-xs text-ink-subtle block">Depo Air & POS Hub</span>
