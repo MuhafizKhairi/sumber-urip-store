@@ -31,7 +31,7 @@ class CashierController extends Controller
             'items' => ['required', 'array', 'min:1'],
             'items.*.product_id' => ['required', 'exists:products,id'],
             'items.*.quantity' => ['required', 'integer', 'min:1'],
-            'payment_method' => ['required', 'in:tunai,qris'],
+            'payment_method' => ['required', 'in:tunai'],
             'paid_amount' => ['required', 'integer', 'min:0'],
             'note' => ['nullable', 'string', 'max:255'],
             'is_custom_date' => ['nullable', 'boolean'],
@@ -66,7 +66,7 @@ class CashierController extends Controller
     /**
      * @param array{
      *     items: array<array{product_id: int, quantity: int}>,
-     *     payment_method: 'tunai'|'qris',
+     *     payment_method: 'tunai',
      *     paid_amount: int,
      *     note?: string|null,
      *     is_custom_date?: bool|null,

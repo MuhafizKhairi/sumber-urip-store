@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CashierController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\TransactionController;
@@ -20,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/kasir', [CashierController::class, 'store'])->name('kasir.store');
 
     Route::get('/transaksi', [TransactionController::class, 'index'])->name('transaksi.index');
+    Route::get('/transaksi/export', [TransactionController::class, 'export'])->name('transaksi.export');
     Route::get('/transaksi/{transaction}', [TransactionController::class, 'show'])->name('transaksi.show');
     Route::post('/transaksi/{transaction}/batal', [TransactionController::class, 'cancel'])->name('transaksi.cancel');
 
@@ -37,4 +39,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/stok', [StockController::class, 'index'])->name('stok.index');
     Route::get('/stok/tambah', [StockController::class, 'create'])->name('stok.create');
     Route::post('/stok', [StockController::class, 'store'])->name('stok.store');
+
+    Route::resource('pengeluaran', ExpenseController::class)->names([
+        'index' => 'pengeluaran.index',
+        'create' => 'pengeluaran.create',
+        'store' => 'pengeluaran.store',
+        'edit' => 'pengeluaran.edit',
+        'update' => 'pengeluaran.update',
+        'destroy' => 'pengeluaran.destroy',
+    ])->parameters([
+        'pengeluaran' => 'expense',
+    ])->except(['show']);
 });

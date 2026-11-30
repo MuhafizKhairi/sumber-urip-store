@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Expense;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -62,4 +63,25 @@ it('shows the three latest transactions on the dashboard', function () {
         ->assertSee('Transaksi Terbaru')
         ->assertSee($latest->invoice_number)
         ->assertDontSee('Tag & Kategori Populer');
+});
+
+it('shows net profit as current month revenue minus monthly expenses', function () {
+    $this->actingAs(User::factory()->create());
+    $this->travelTo(Carbon::parse('2026-11-21 12:00:00'));
+
+    createCompletedTransaction('2026-11-05 09:00:00', 300000);
+    createCompletedTransaction('2026-11-21 09:00:00', 300000);
+    createCompletedTransaction('2026-10-30 09:00:00', 999000);
+
+    Expense::factory()->create(['name' => 'Listrik bulanan', 'amount' => 120000]);
+    Expense::factory()->create(['name' => 'Bersihkan filter', 'amount' => 5000]);
+
+    $this->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('Pendapatan Bulan Ini')
+        ->assertSee('Rp 600.000')
+        ->assertSee('Pengeluaran Bulanan')
+        ->assertSee('Rp 125.000')
+        ->assertSee('Laba Bersih')
+        ->assertSee('Rp 475.000');
 });

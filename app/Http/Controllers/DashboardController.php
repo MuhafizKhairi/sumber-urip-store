@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Expense;
 use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
@@ -41,6 +42,13 @@ class DashboardController extends Controller
             ->where('status', 'selesai')
             ->sum('total') ?? 0);
 
+        $monthlyRevenue = (int) (Transaction::query()
+            ->where('status', 'selesai')
+            ->whereBetween('created_at', [now()->startOfMonth(), now()])
+            ->sum('total') ?? 0);
+        $monthlyExpenses = (int) (Expense::query()->sum('amount') ?? 0);
+        $netProfit = $monthlyRevenue - $monthlyExpenses;
+
         $lowStockProducts = Product::query()
             ->where('track_stock', true)
             ->where('is_active', true)
@@ -65,6 +73,9 @@ class DashboardController extends Controller
             'period',
             'periodLabel',
             'totalBalance',
+            'monthlyRevenue',
+            'monthlyExpenses',
+            'netProfit',
             'lowStockProducts',
             'topProducts',
             'latestTransactions'

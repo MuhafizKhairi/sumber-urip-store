@@ -149,6 +149,36 @@
         </div>
     </div>
 
+    <!-- Monthly Profit Summary -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-surface-1 border border-hairline rounded-2xl p-4 sm:p-5 shadow-xs">
+            <span class="text-xs font-medium text-ink-subtle block">Pendapatan Bulan Ini</span>
+            <div class="text-lg sm:text-xl font-bold text-ink mt-1 tracking-tight">
+                Rp {{ number_format($monthlyRevenue, 0, ',', '.') }}
+            </div>
+            <p class="text-[11px] text-ink-subtle mt-1">{{ now()->translatedFormat('F Y') }}</p>
+        </div>
+
+        <div class="bg-surface-1 border border-hairline rounded-2xl p-4 sm:p-5 shadow-xs">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-ink-subtle">Pengeluaran Bulanan</span>
+                <a href="{{ route('pengeluaran.index') }}" class="text-[11px] font-semibold text-primary hover:underline">Kelola</a>
+            </div>
+            <div class="text-lg sm:text-xl font-bold text-ink mt-1 tracking-tight">
+                Rp {{ number_format($monthlyExpenses, 0, ',', '.') }}
+            </div>
+            <p class="text-[11px] text-ink-subtle mt-1">Biaya rutin yang dipakai tiap bulan</p>
+        </div>
+
+        <div class="bg-surface-1 border rounded-2xl p-4 sm:p-5 shadow-xs {{ $netProfit >= 0 ? 'border-success/40' : 'border-danger/40' }}">
+            <span class="text-xs font-medium text-ink-subtle block">Laba Bersih</span>
+            <div class="text-lg sm:text-xl font-bold mt-1 tracking-tight {{ $netProfit >= 0 ? 'text-success' : 'text-danger' }}">
+                {{ $netProfit < 0 ? '-Rp ' : 'Rp ' }}{{ number_format(abs($netProfit), 0, ',', '.') }}
+            </div>
+            <p class="text-[11px] text-ink-subtle mt-1">Pendapatan − pengeluaran bulan ini</p>
+        </div>
+    </div>
+
     <!-- Second Row (Purchase Activity Chart + Latest Transactions, matching Image 0) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
         <!-- Purchase Activity Chart (Image 0 Left Main Chart) -->

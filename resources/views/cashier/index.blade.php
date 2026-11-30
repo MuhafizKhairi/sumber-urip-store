@@ -459,21 +459,6 @@
                                         </svg>
                                         <span>Tunai</span>
                                     </button>
-                                    <button
-                                        type="button"
-                                        @click="setPaymentMethod('qris')"
-                                        :aria-pressed="paymentMethod === 'qris'"
-                                        :class="paymentMethod === 'qris' ? 'bg-primary text-on-primary font-bold shadow-2xs' : 'text-ink-subtle hover:text-ink font-medium'"
-                                        class="px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer flex items-center gap-1.5"
-                                    >
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                            <rect x="3" y="3" width="7" height="7"></rect>
-                                            <rect x="14" y="3" width="7" height="7"></rect>
-                                            <rect x="3" y="14" width="7" height="7"></rect>
-                                            <rect x="14" y="14" width="7" height="7"></rect>
-                                        </svg>
-                                        <span>QRIS</span>
-                                    </button>
                                 </div>
                             </div>
 
@@ -517,18 +502,6 @@
                                     </div>
                                 </div>
                             </template>
-
-                            <!-- QRIS Guidance -->
-                            <template x-if="paymentMethod === 'qris'">
-                                <div class="pt-1 flex items-center justify-between gap-2">
-                                    <p class="text-xs text-ink-subtle">Pindai QRIS senilai <span class="font-bold text-ink" x-text="formatMoney(total)"></span></p>
-                                    <button
-                                        type="button"
-                                        @click="qrisVisible = true"
-                                        class="shrink-0 bg-surface-1 hover:bg-surface-3 border border-primary/40 text-primary font-bold text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
-                                    >Lihat QRIS</button>
-                                </div>
-                            </template>
                         </div>
 
                         <!-- CATATAN TRANSAKSI -->
@@ -567,13 +540,6 @@
                                 <div class="flex items-center justify-between text-sm sm:text-base">
                                     <span class="font-semibold" :class="paidAmount >= total ? 'text-ink' : 'text-danger'" x-text="paidAmount >= total ? 'Uang Kembalian' : 'Sisa Kurang Bayar'"></span>
                                     <span class="font-bold text-base sm:text-lg" :class="paidAmount >= total ? 'text-success' : 'text-danger'" x-text="paidAmount >= total ? formatMoney(change) : '- ' + formatMoney(total - paidAmount)"></span>
-                                </div>
-                            </template>
-
-                            <template x-if="paymentMethod !== 'tunai'">
-                                <div class="flex items-center justify-between text-sm sm:text-base">
-                                    <span class="font-semibold text-ink">Total Pembayaran</span>
-                                    <span class="font-bold text-base sm:text-lg text-ink" x-text="formatMoney(total)"></span>
                                 </div>
                             </template>
                         </div>
@@ -705,51 +671,6 @@
             </div>
             </div>
         </div>
-
-        <!-- QRIS QR Code Modal -->
-        <div
-            x-show="qrisVisible"
-            x-cloak
-            class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-            @keydown.escape.window="qrisVisible = false"
-            x-effect="if (qrisVisible) $nextTick(() => $refs.qrisCard?.focus())"
-        >
-            <div class="absolute inset-0" @click="qrisVisible = false" aria-hidden="true"></div>
-            <div
-                x-ref="qrisCard"
-                tabindex="-1"
-                role="dialog"
-                aria-modal="true"
-                aria-label="Kode QRIS pembayaran"
-                class="relative bg-surface-1 text-ink rounded-2xl p-5 w-full max-w-sm shadow-2xl focus:outline-none"
-            >
-                <div class="flex items-center justify-between pb-3 border-b border-hairline">
-                    <div>
-                        <span class="font-bold text-base block">Pindai Kode QRIS</span>
-                        <span class="text-xs text-ink-subtle font-mono" x-text="formatMoney(total)"></span>
-                    </div>
-                    <button
-                        type="button"
-                        @click="qrisVisible = false"
-                        class="w-9 h-9 rounded-lg hover:bg-surface-3 flex items-center justify-center text-ink-subtle hover:text-ink cursor-pointer text-xl leading-none focus-ring"
-                        title="Tutup"
-                        aria-label="Tutup kode QRIS"
-                    >×</button>
-                </div>
-                <div class="mt-4 rounded-xl bg-white p-3 flex items-center justify-center min-h-[240px]">
-                    <img
-                        src="{{ asset('storage/qris/qris-code.png') }}"
-                        alt="Kode QRIS Sumber Urip"
-                        class="max-h-[60vh] w-full object-contain"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
-                    >
-                    <p class="hidden text-xs text-black/60 text-center px-4">
-                        Gambar QRIS belum tersedia. Unggah kode QRIS toko ke <span class="font-mono">storage/app/public/qris/qris-code.png</span>.
-                    </p>
-                </div>
-                <p class="text-xs text-ink-subtle text-center mt-3">Minta pelanggan memindai kode ini, lalu pastikan dana masuk sebelum menyelesaikan pembayaran.</p>
-            </div>
-        </div>
     </div>
 
     <script>
@@ -767,7 +688,6 @@
                 todayDate: '{{ now()->toDateString() }}',
                 loading: false,
                 receiptVisible: false,
-                qrisVisible: false,
                 receipt: { items: [] },
                 toast: { show: false, title: '', message: '', type: 'error' },
 
@@ -830,21 +750,14 @@
                     const t = this.total;
                     if (t <= 0) return [10000, 20000, 50000, 100000];
 
-                    const base = [10000, 20000, 50000, 100000];
-                    if (t > 50000) base.push(150000, 200000);
-
-                    const filtered = base.filter(amt => amt >= t);
-                    if (filtered.length >= 4) return filtered.slice(0, 4);
-
-                    // If total is large, dynamically offer rounded bills
-                    const roundToNearest = (val, step) => Math.ceil(val / step) * step;
-                    const dynamic = [
-                        t,
-                        roundToNearest(t, 10000) === t ? t + 10000 : roundToNearest(t, 10000),
-                        roundToNearest(t, 50000) === t ? t + 50000 : roundToNearest(t, 50000),
-                        roundToNearest(t, 100000) === t ? t + 100000 : roundToNearest(t, 100000)
-                    ];
-                    return Array.from(new Set(dynamic)).slice(0, 4);
+                    // Round up to the nearest common bill, then fill with 100k steps until 4 options exist.
+                    const options = [...new Set([5000, 10000, 20000, 50000, 100000]
+                        .map(step => Math.ceil(t / step) * step))]
+                        .sort((a, b) => a - b);
+                    while (options.length < 4) {
+                        options.push(options[options.length - 1] + 50000);
+                    }
+                    return options.slice(0, 4);
                 },
 
                 setPaymentMethod(method) {
@@ -904,13 +817,6 @@
                     const tag = e.target.tagName.toLowerCase();
                     const isInput = tag === 'input' || tag === 'textarea' || tag === 'select';
 
-                    if (this.qrisVisible) {
-                        if (e.key === 'Escape') {
-                            this.qrisVisible = false;
-                        }
-                        return;
-                    }
-
                     if (e.key === '/' && !isInput) {
                         e.preventDefault();
                         if (this.$refs.searchInput) {
@@ -924,7 +830,7 @@
                             e.target.blur();
                         }
                     } else if (e.key === 'Enter' && !isInput && this.cartItems.length > 0 && !this.loading) {
-                        if (this.paymentMethod !== 'tunai' || this.paidAmount >= this.total) {
+                        if (this.paidAmount >= this.total) {
                             this.saveTransaction();
                         }
                     } else if (e.key === 'Enter' && e.target === this.$refs.cashInput && !this.loading) {
@@ -1022,7 +928,7 @@
                             body: JSON.stringify({
                                 items: this.cartItems.map(i => ({ product_id: i.product_id, quantity: i.qty })),
                                 payment_method: this.paymentMethod,
-                                paid_amount: this.paymentMethod === 'tunai' ? this.paidAmount : this.total,
+                                paid_amount: this.paidAmount,
                                 note: this.note || null,
                                 is_custom_date: this.isCustomDate,
                                 transaction_date: this.isCustomDate ? this.customDate : null,
