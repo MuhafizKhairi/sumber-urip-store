@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Expense;
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\Transaction;
@@ -15,6 +16,8 @@ use Illuminate\View\View;
 
 class CashierController extends Controller
 {
+    private const EMPLOYEE_SALARY_PER_GALLON = 1000;
+
     public function index(): View
     {
         $products = Product::query()
@@ -83,6 +86,7 @@ class CashierController extends Controller
                 ->keyBy('id');
 
             $total = 0;
+            $gallonQuantity = 0;
             $itemsToSave = [];
 
             foreach ($data['items'] as $itemData) {
@@ -94,6 +98,10 @@ class CashierController extends Controller
 
                 if ($product->track_stock && $product->stock < $itemData['quantity']) {
                     throw new \Exception("Stok {$product->name} tidak mencukupi (tersedia: {$product->stock} {$product->unit}).");
+                }
+
+                if ($product->isGallon()) {
+                    $gallonQuantity += $itemData['quantity'];
                 }
 
                 $subtotal = $product->price * $itemData['quantity'];
@@ -168,6 +176,21 @@ class CashierController extends Controller
                     }
                     $movement->save();
                 }
+            }
+
+            if ($gallonQuantity > 0) {
+                $expense = new Expense([
+                    'name' => "Gaji Karyawan - {$invoiceNumber}",
+                    'amount' => $gallonQuantity * self::EMPLOYEE_SALARY_PER_GALLON,
+                    'month' => $txDate->format('Y-m'),
+                ]);
+
+                if ($isCustomDate) {
+                    $expense->created_at = $txDate;
+                    $expense->updated_at = $txDate;
+                }
+
+                $expense->save();
             }
 
             return $transaction->load('items.product');

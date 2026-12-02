@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Expense;
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\Transaction;
@@ -139,4 +140,63 @@ it('can record a backdated transaction with custom date', function () {
     expect($movement)->not->toBeNull();
     expect($movement->movement_date->toDateString())->toBe($pastDate);
     expect($movement->created_at->toDateString())->toBe($pastDate);
+    expect(Expense::first()->month)->toBe('2024-05');
+});
+
+it('records an employee salary expense per gallon sold', function () {
+    actingAsCashier();
+
+    $gallon = Product::factory()->create([
+        'name' => 'Air Galon Isi Ulang Besar',
+        'price' => 7000,
+        'stock' => 10,
+        'track_stock' => true,
+    ]);
+
+    $segel = Product::factory()->create([
+        'name' => 'Segel Galon',
+        'price' => 2000,
+        'stock' => 10,
+        'track_stock' => true,
+    ]);
+
+    $this->postJson(route('kasir.store'), [
+        'items' => [
+            ['product_id' => $gallon->id, 'quantity' => 5],
+            ['product_id' => $segel->id, 'quantity' => 2],
+        ],
+        'payment_method' => 'tunai',
+        'paid_amount' => 50000,
+    ])->assertOk();
+
+    $transaction = Transaction::sole();
+    expect($transaction->total)->toBe(39000);
+
+    $expense = Expense::sole();
+    expect($expense->name)->toBe("Gaji Karyawan - {$transaction->invoice_number}");
+    expect($expense->amount)->toBe(5000);
+    expect($expense->month)->toBe(now()->format('Y-m'));
+});
+
+it('removes the employee salary expense when a transaction is cancelled', function () {
+    actingAsCashier();
+
+    $gallon = Product::factory()->create([
+        'name' => 'Air Galon Isi Ulang Besar',
+        'price' => 7000,
+        'stock' => 10,
+        'track_stock' => true,
+    ]);
+
+    $this->postJson(route('kasir.store'), [
+        'items' => [['product_id' => $gallon->id, 'quantity' => 2]],
+        'payment_method' => 'tunai',
+        'paid_amount' => 20000,
+    ])->assertOk();
+
+    expect(Expense::count())->toBe(1);
+
+    $this->post(route('transaksi.cancel', Transaction::sole()))->assertRedirect();
+
+    expect(Expense::count())->toBe(0);
 });

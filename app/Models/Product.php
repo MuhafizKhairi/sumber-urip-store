@@ -52,6 +52,15 @@ class Product extends Model
         return $this->track_stock && $this->stock <= $this->min_stock;
     }
 
+    public function isGallon(): bool
+    {
+        $name = strtolower($this->name);
+
+        return str_contains($name, 'galon')
+            && ! str_contains($name, 'segel')
+            && ! str_contains($name, 'tutup');
+    }
+
     public function getImageUrlAttribute(): string
     {
         if ($this->image && file_exists(public_path('storage/'.$this->image))) {

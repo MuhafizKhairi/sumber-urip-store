@@ -73,8 +73,9 @@ it('shows net profit as current month revenue minus monthly expenses', function 
     createCompletedTransaction('2026-11-21 09:00:00', 300000);
     createCompletedTransaction('2026-10-30 09:00:00', 999000);
 
-    Expense::factory()->create(['name' => 'Listrik bulanan', 'amount' => 120000]);
-    Expense::factory()->create(['name' => 'Bersihkan filter', 'amount' => 5000]);
+    Expense::factory()->create(['name' => 'Listrik bulanan', 'amount' => 120000, 'month' => '2026-11']);
+    Expense::factory()->create(['name' => 'Bersihkan filter', 'amount' => 5000, 'month' => '2026-11']);
+    Expense::factory()->create(['name' => 'Listrik bulan lalu', 'amount' => 50000, 'month' => '2026-10']);
 
     $this->get(route('dashboard'))
         ->assertOk()

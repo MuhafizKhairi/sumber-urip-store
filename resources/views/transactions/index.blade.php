@@ -40,14 +40,6 @@
                 </div>
                 <button type="submit" class="bg-primary hover:bg-primary-hover text-on-primary text-sm font-medium rounded-md px-4 py-2.5 min-h-[44px] transition-colors">Terapkan</button>
                 <a href="{{ route('transaksi.index') }}" class="text-sm text-ink-subtle hover:text-ink px-2 py-2.5">Reset</a>
-                <div>
-                    <label for="format" class="label mb-1">Export</label>
-                    <select id="format" name="format" class="input text-sm">
-                        <option value="csv">CSV</option>
-                        <option value="excel">EXCEL</option>
-                    </select>
-                </div>
-                <button type="submit" formaction="{{ route('transaksi.export') }}" class="bg-surface-2 hover:bg-surface-3 border border-hairline text-ink text-sm font-medium rounded-md px-4 py-2.5 min-h-[44px] transition-colors">Download</button>
             </form>
         </div>
 

@@ -2,12 +2,17 @@
 
 <div class="space-y-5">
     <div>
+        <label for="month-picker" class="label">Bulan</label>
+        <x-month-picker name="month" :value="old('month', $expense?->month ?? $month ?? now()->format('Y-m'))" />
+    </div>
+
+    <div>
         <label for="name" class="label">Jenis Pengeluaran</label>
         <input id="name" name="name" type="text" value="{{ old('name', $expense?->name ?? '') }}" required class="input" placeholder="Contoh: Listrik bulanan">
     </div>
 
     <div>
-        <label for="amount" class="label">Nominal per Bulan (Rp)</label>
+        <label for="amount" class="label">Nominal (Rp)</label>
         <input id="amount" name="amount" type="number" min="0" step="1" value="{{ old('amount', $expense?->amount ?? '') }}" required class="input" placeholder="120000">
     </div>
 </div>

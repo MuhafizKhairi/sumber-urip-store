@@ -386,10 +386,10 @@
                     <!-- NATURAL TENDER & CHECKOUT SEQUENCE -->
                     <div class="border-t border-hairline pt-3.5 space-y-3 mt-1 shrink-0">
                         <!-- FITUR TRANSAKSI LAWAS (TOGGLE SWITCH) -->
-                        <div class="bg-surface-2/60 border border-hairline rounded-2xl p-3 sm:p-3.5 space-y-2.5">
+                        <div class="bg-surface-2/60 border border-hairline rounded-2xl p-3 sm:p-3.5 ">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-xl bg-surface-1 border border-hairline flex items-center justify-center text-ink-subtle">
+                                    <div class="w-8 h-8 rounded-sm bg-surface-1 border border-hairline flex items-center justify-center text-ink-subtle">
                                         <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                                             <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -421,7 +421,7 @@
                             </div>
 
                             <!-- Date selector when toggle is active -->
-                            <div x-show="isCustomDate" x-transition.opacity.duration.200ms class="pt-2 border-t border-hairline space-y-2">
+                            <div x-show="isCustomDate" x-transition.opacity.duration.200ms class="mt-3 pt-2 border-t border-hairline space-y-2">
                                 <div class="flex items-center justify-between">
                                     <label for="custom-tx-date" class="block text-xs font-semibold text-ink">
                                         Pilih Tanggal Transaksi
@@ -433,7 +433,7 @@
                                     type="date"
                                     x-model="customDate"
                                     :max="todayDate"
-                                    class="w-full bg-surface-1 border border-hairline rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-primary cursor-pointer font-sans"
+                                    class="w-full bg-surface-1 border border-hairline rounded-lg px-3 py-2 text-xs text-ink focus:outline-none focus:border-primary cursor-pointer font-sans"
                                 >
                                 <p class="text-[11px] text-ink-subtle leading-tight">
                                     * Transaksi dan pergerakan stok akan tercatat sesuai tanggal yang dipilih.
@@ -441,30 +441,10 @@
                             </div>
                         </div>
 
-                        <!-- METODE PEMBAYARAN -->
+                        <!-- UANG DITERIMA -->
                         <div class="bg-surface-2/60 border border-hairline rounded-2xl p-3 sm:p-3.5 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-ink">Metode Pembayaran</span>
-                                <div class="flex items-center gap-1 bg-surface-1 p-1 rounded-xl border border-hairline">
-                                    <button
-                                        type="button"
-                                        @click="setPaymentMethod('tunai')"
-                                        :aria-pressed="paymentMethod === 'tunai'"
-                                        :class="paymentMethod === 'tunai' ? 'bg-primary text-on-primary font-bold shadow-2xs' : 'text-ink-subtle hover:text-ink font-medium'"
-                                        class="px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer flex items-center gap-1.5"
-                                    >
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
-                                            <circle cx="12" cy="12" r="2"></circle>
-                                        </svg>
-                                        <span>Tunai</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Tunai Cash Input & Smart Denominations -->
                             <template x-if="paymentMethod === 'tunai'">
-                                <div class="space-y-2.5 pt-1">
+                                <div class="space-y-2.5">
                                     <div class="flex items-center justify-between gap-2">
                                         <label class="text-xs font-medium text-ink-subtle" for="uang-diterima">Uang Diterima</label>
                                         <button
