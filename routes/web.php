@@ -5,6 +5,7 @@ use App\Http\Controllers\CashierController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
@@ -21,9 +22,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/kasir', [CashierController::class, 'store'])->name('kasir.store');
 
     Route::get('/transaksi', [TransactionController::class, 'index'])->name('transaksi.index');
-    Route::get('/transaksi/export', [TransactionController::class, 'export'])->name('transaksi.export');
     Route::get('/transaksi/{transaction}', [TransactionController::class, 'show'])->name('transaksi.show');
     Route::post('/transaksi/{transaction}/batal', [TransactionController::class, 'cancel'])->name('transaksi.cancel');
+
+    Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/preview', [ReportController::class, 'preview'])->name('laporan.preview');
+    Route::get('/laporan/export', [ReportController::class, 'export'])->name('laporan.export');
 
     Route::resource('produk', ProductController::class)->names([
         'index' => 'produk.index',

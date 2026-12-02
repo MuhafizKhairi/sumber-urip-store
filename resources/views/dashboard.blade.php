@@ -162,12 +162,12 @@
         <div class="bg-surface-1 border border-hairline rounded-2xl p-4 sm:p-5 shadow-xs">
             <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-medium text-ink-subtle">Pengeluaran Bulanan</span>
-                <a href="{{ route('pengeluaran.index') }}" class="text-[11px] font-semibold text-primary hover:underline">Kelola</a>
+                <a href="{{ route('pengeluaran.index', ['month' => now()->format('Y-m')]) }}" class="text-[11px] font-semibold text-primary hover:underline">Kelola</a>
             </div>
             <div class="text-lg sm:text-xl font-bold text-ink mt-1 tracking-tight">
                 Rp {{ number_format($monthlyExpenses, 0, ',', '.') }}
             </div>
-            <p class="text-[11px] text-ink-subtle mt-1">Biaya rutin yang dipakai tiap bulan</p>
+            <p class="text-[11px] text-ink-subtle mt-1">Pengeluaran yang dicatat bulan ini</p>
         </div>
 
         <div class="bg-surface-1 border rounded-2xl p-4 sm:p-5 shadow-xs {{ $netProfit >= 0 ? 'border-success/40' : 'border-danger/40' }}">

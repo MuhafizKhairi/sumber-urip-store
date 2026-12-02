@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['name', 'amount'])]
+#[Fillable(['name', 'amount', 'month'])]
 class Expense extends Model
 {
     /** @use HasFactory<ExpenseFactory> */

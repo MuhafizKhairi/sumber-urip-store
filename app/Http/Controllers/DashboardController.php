@@ -46,7 +46,9 @@ class DashboardController extends Controller
             ->where('status', 'selesai')
             ->whereBetween('created_at', [now()->startOfMonth(), now()])
             ->sum('total') ?? 0);
-        $monthlyExpenses = (int) (Expense::query()->sum('amount') ?? 0);
+        $monthlyExpenses = (int) (Expense::query()
+            ->where('month', now()->format('Y-m'))
+            ->sum('amount') ?? 0);
         $netProfit = $monthlyRevenue - $monthlyExpenses;
 
         $lowStockProducts = Product::query()

@@ -20,6 +20,7 @@ class ExpenseFactory extends Factory
         return [
             'name' => fake()->words(2, true),
             'amount' => fake()->numberBetween(5000, 500000),
+            'month' => now()->format('Y-m'),
         ];
     }
 }

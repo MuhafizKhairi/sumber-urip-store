@@ -12,10 +12,6 @@
             <a href="{{ route('transaksi.index') }}" class="inline-flex items-center gap-2 bg-surface-2 hover:bg-surface-3 border border-hairline text-ink text-sm font-medium rounded-md px-4 py-2.5 min-h-[44px] transition-colors">
                 Kembali
             </a>
-            <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-on-primary text-sm font-medium rounded-md px-4 py-2.5 min-h-[44px] transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5"></path><path d="M18 18h2a2 2 0 0 0 2-2v-5"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>
-                Cetak
-            </button>
         </div>
     </div>
 
