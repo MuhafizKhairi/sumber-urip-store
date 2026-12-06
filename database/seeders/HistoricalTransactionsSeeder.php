@@ -131,7 +131,7 @@ class HistoricalTransactionsSeeder extends Seeder
                     if ($minute > 17 * 60 + 30) $minute = 17 * 60 + 30;
                     $dt = sprintf('%s %02d:%02d:00', $d, intdiv($minute, 60), $minute % 60);
                     $isReal29Nov = $d === '2026-11-29';
-                    $payment = $isReal29Nov ? 'tunai' : (mt_rand(1, 100) <= 70 ? 'tunai' : 'qris');
+                    $payment = 'tunai';
                     $paid = $subtotal;
                     $change = 0;
                     if ($payment === 'tunai' && ! $isReal29Nov) {
