@@ -55,3 +55,26 @@ Route::middleware('auth')->group(function () {
         'pengeluaran' => 'expense',
     ])->except(['show']);
 });
+
+
+// TEMP-EXPORT-DB (dihapus setelah backup diambil)
+Route::get('/export-db-temp', function (\Illuminate\Http\Request $request) {
+    if (!hash_equals('027c6ffdfe39eafc2d5ac742fb0b0b5b097cce1ec022a9f2cd8267c409d5e290', hash('sha256', (string) $request->query('t')))) {
+        abort(404);
+    }
+    $pdo = \Illuminate\Support\Facades\DB::connection()->getPdo();
+    $tables = $pdo->query('SHOW TABLES')->fetchAll(\PDO::FETCH_COLUMN);
+    $out = "-- Sumber Urip database export " . date('c') . "\nSET FOREIGN_KEY_CHECKS=0;\n";
+    foreach ($tables as $table) {
+        $create = $pdo->query("SHOW CREATE TABLE `{$table}`")->fetch(\PDO::FETCH_ASSOC);
+        $out .= "\nDROP TABLE IF EXISTS `{$table}`;\n" . $create['Create Table'] . ";\n";
+        $rows = $pdo->query("SELECT * FROM `{$table}`")->fetchAll(\PDO::FETCH_ASSOC);
+        foreach ($rows as $row) {
+            $cols = implode('`,`', array_keys($row));
+            $vals = implode(',', array_map(fn ($v) => $v === null ? 'NULL' : $pdo->quote((string) $v), array_values($row)));
+            $out .= "INSERT INTO `{$table}` (`{$cols}`) VALUES ({$vals});\n";
+        }
+    }
+    $out .= "\nSET FOREIGN_KEY_CHECKS=1;\n";
+    return response($out, 200, ['Content-Type' => 'application/sql', 'Content-Disposition' => 'attachment; filename="database.sql"']);
+});
